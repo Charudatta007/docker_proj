@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>One Piece World</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>🏴‍☠️ Welcome to One Piece World!!</h1>
+
+<div class="container">
+    {% for member in crew %}
+    <div class="card">
+        <img src="{{ member.image }}" alt="{{ member.name }}">
+        <h2>{{ member.name }}</h2>
+        <p>{{ member.role }}</p>
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>

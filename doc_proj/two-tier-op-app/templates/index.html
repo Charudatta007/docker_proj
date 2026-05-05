@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bounty Board</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>🏴‍☠️ Pirate Bounty Board</h1>
+
+<form action="/add" method="POST" class="form">
+    <input type="text" name="name" placeholder="Pirate Name" required>
+    <input type="text" name="bounty" placeholder="Bounty" required>
+    <input type="text" name="image" placeholder="Image Path (/static/...)" required>
+    <button type="submit">Add Pirate</button>
+</form>
+
+<div class="container">
+    {% for p in pirates %}
+    <div class="card">
+        <img src="{{ p.image }}">
+        <h2>{{ p.name }}</h2>
+        <p>💰 {{ p.bounty }}</p>
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>
